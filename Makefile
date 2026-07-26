@@ -118,11 +118,13 @@ CSRCS += src/voice/audio_capture.c
 CSRCS += src/voice/audio_playback.c
 
 # infra/ - 基础设施
+CSRCS += src/infra/a2a_handler.c
 CSRCS += src/infra/config_store.c
 CSRCS += src/infra/cron_service.c
 CSRCS += src/infra/heartbeat.c
 CSRCS += src/infra/network_manager.c
 CSRCS += src/infra/http_proxy.c
+CSRCS += src/infra/url_parse.c
 CSRCS += src/infra/vela_tls.c
 
 # node/ - 分布式节点

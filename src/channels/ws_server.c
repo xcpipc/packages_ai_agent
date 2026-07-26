@@ -23,7 +23,9 @@
 #include "channels/ws_server.h"
 #include "core/message_bus.h"
 #include "infra/a2a_handler.h"
+#ifdef CONFIG_AI_AGENT_MCP
 #include "tools/mcp_server.h"
+#endif
 #ifdef CONFIG_AI_AGENT_NODE
 #include "node/node_manager.h"
 #endif
@@ -385,10 +387,13 @@ static void* client_thread(void* arg)
     }
 
     /* Try MCP Server (for remote MCP client integration) */
+
+#ifdef CONFIG_AI_AGENT_MCP
     if (mcp_server_try_handle_http(fd, peek_buf, peek_total)) {
         close(fd);
         return NULL;
     }
+#endif
 
     /* Not A2A — proceed with WebSocket handshake */
     char chat_id[32];
